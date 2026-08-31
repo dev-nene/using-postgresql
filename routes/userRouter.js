@@ -3,9 +3,9 @@ const userController = require("../controllers/userController");
 
 const userRouter = Router();
 
-userRouter.get("/", userController.getUsers);
+userRouter.get("/", userController.getUsernames);
 
-userRouter.get("/new", userController.getNew);
-userRouter.post("/new", userController.postNew);
+userRouter.get("/new", userController.createUsernameGet);
+userRouter.post("/new", userController.createUsernamePost);
 
 module.exports = userRouter;
