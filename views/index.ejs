@@ -1,0 +1,17 @@
+<html>
+  <head>
+    <title>
+      Homepage
+    </title>
+  </head>
+  <body>
+
+    <form action="/" method="GET">
+      <input type="text" name="search" id="search" placeholder="David...">
+      <button>Search</button>
+    </form>
+    <% for (let i = 0; i < usernames.length; i ++ ) { %> 
+      <li><%= usernames[i].username %></li>
+    <% } %>
+  </body>
+</html>

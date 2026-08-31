@@ -1,9 +1,17 @@
 const db = require("../db/queries");
 
 async function getUsernames(req, res) {
-  const usernames = await db.getAllUsernames();
+  if (!req.query.search) {
+    const usernames = await db.getAllUsernames();
+    console.log("Usernames", usernames);
+    res.render("index", { usernames });
+    return;
+  }
+
+  const { search } = req.query;
+  const usernames = await db.getSearchUsernames(search);
   console.log("Usernames", usernames);
-  res.send("Usernames" + usernames.map((user) => user.username).join(", "));
+  res.render("index", { usernames });
 }
 
 async function createUsernameGet(req, res) {
