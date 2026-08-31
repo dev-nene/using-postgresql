@@ -13,5 +13,9 @@
     <% for (let i = 0; i < usernames.length; i ++ ) { %> 
       <li><%= usernames[i].username %></li>
     <% } %>
+
+    <form action="/delete" method="POST">
+      <button>Delete Usernames</button>
+    </form>
   </body>
 </html>

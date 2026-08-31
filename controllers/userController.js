@@ -24,8 +24,14 @@ async function createUsernamePost(req, res) {
   res.redirect("/");
 }
 
+async function deleteUsernames(req, res) {
+  await db.deleteUsernames();
+  res.send("usernames deleted")
+}
+
 module.exports = {
   getUsernames,
   createUsernameGet,
   createUsernamePost,
+  deleteUsernames,
 };

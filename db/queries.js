@@ -18,8 +18,13 @@ async function getSearchUsernames(search) {
   return rows;
 }
 
+async function deleteUsernames() {
+  await pool.query("TRUNCATE TABLE users");
+}
+
 module.exports = {
   getAllUsernames,
   insertUsername,
   getSearchUsernames,
+  deleteUsernames,
 };

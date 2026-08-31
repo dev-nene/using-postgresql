@@ -8,4 +8,6 @@ userRouter.get("/", userController.getUsernames);
 userRouter.get("/new", userController.createUsernameGet);
 userRouter.post("/new", userController.createUsernamePost);
 
+userRouter.post("/delete", userController.deleteUsernames);
+
 module.exports = userRouter;
